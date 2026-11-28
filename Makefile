@@ -1086,7 +1086,8 @@ $(BUILD_DIR)/src/pc/psp_watchdog.o: $(CRASHLOG_DIR)/crashlog_prx.inc
 
 pbp: $(EXE)
 	@mkdir -p $(BUILD_DIR)/mario64
-	mksfoex $(if $(filter 1,$(PSP_GO_PAUSE)),,-d MEMSIZE=1) $(SFOFLAGS) $(TITLE) $(BUILD_DIR)/PARAM.SFO
+	# (no MEMSIZE=1: the game fits in the normal 24 MB, as on a PSP-1000, and the PSP Go keeps a paused game in the extra memory)
+	mksfoex $(SFOFLAGS) $(TITLE) $(BUILD_DIR)/PARAM.SFO
 	$(PYTHON) tools/psp/sort_sfo.py $(BUILD_DIR)/PARAM.SFO # keys in alphabetical order, as in Sony's (see the script)
 	@if [ "$(PROFILE_PSP)" = "1" ]; then \
 		pack-pbp $(BUILD_DIR)/mario64/EBOOT.PBP $(BUILD_DIR)/PARAM.SFO $(EBOOT_DIR)/ICON0.png NULL NULL $(EBOOT_DIR)/PIC0.png $(EBOOT_DIR)/SND0.at3 $(EXE) NULL; \

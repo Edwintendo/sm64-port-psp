@@ -189,7 +189,7 @@ Le jeu est la paire de fichiers **`EBOOT.PBP`** et **`SM64.PRX`** dans **`build\
 
 > Votre PSP a besoin d'un **firmware personnalisé** (ARK-4, PRO, ME, …) pour lancer des homebrews. Ce portage a été développé et testé sur une PSP avec **ARK-4 à 333 MHz**.
 > Sur une **PSP Go**, copiez plutôt le dossier dans le dossier `PSP\GAME` du stockage interne.
-> **« Mettre le jeu en pause » de la PSP Go (expérimental) :** le jeu utilise normalement la mémoire supplémentaire des PSP-2000 / 3000 / Go (`MEMSIZE=1`), et la Go a besoin de cette mémoire pour garder un jeu en pause, donc cette fonction n'est pas disponible. Une compilation avec `PSP_GO_PAUSE=1` (`make TARGET_PSP=1 pbp PSP_GO_PAUSE=1`) ne la demande pas et tourne dans les 24 Mo normaux, comme sur une PSP-1000. Les releases incluent cet EBOOT dans le dossier `PSP_GO_PAUSE_EXPERIMENTAL` : copiez-le par-dessus le `EBOOT.PBP` de `PSP\GAME\SM64_<VERSION>\` après l'installation. Non testé sur une vraie PSP Go ; en cas de problème, remettez le `EBOOT.PBP` normal.
+> **« Mettre le jeu en pause » de la PSP Go (expérimental) :** le jeu n'utilise que les 24 Mo de mémoire normaux (comme sur une PSP-1000), donc la mémoire supplémentaire où la Go garde un jeu en pause reste libre et la fonction *Mettre le jeu en pause* de la Go (touche PS) peut être utilisée. Pas encore testé sur une vraie PSP Go.
 
 ### Sans PC : installer depuis une release
 
