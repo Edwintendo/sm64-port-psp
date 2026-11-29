@@ -320,7 +320,7 @@ C_FILES := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)) $(LEVEL_C_FILES)
 CXX_FILES := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.cpp))
 S_FILES := $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.s))
 ifeq ($(TARGET_PSP),1)
-  PSP_S_FILES := src/pc/gfx/gfx_clip_vfpu.s src/pc/gfx/gfx_transform_vfpu.s src/pc/psp_me_kcall.s src/pc/psp_dve_user.s src/pc/psp_crash_user.s
+  PSP_S_FILES := src/pc/gfx/gfx_clip_vfpu.s src/pc/gfx/gfx_transform_vfpu.s src/pc/psp_me_kcall.s src/pc/psp_me_entry.s src/pc/psp_dve_user.s src/pc/psp_crash_user.s
   S_FILES += $(PSP_S_FILES)
 endif
 ULTRA_C_FILES := $(foreach dir,$(ULTRA_SRC_DIRS),$(wildcard $(dir)/*.c))
