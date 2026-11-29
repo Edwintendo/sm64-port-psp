@@ -16,7 +16,7 @@ und auf der PSP-Portierung von [z2442](https://github.com/z2442/sm64-port).
 - Ein **Optionsmenü im Spiel** (aus dem Pausenbildschirm zu öffnen) mit drei Seiten: **Grafik**, **Audio** (Musiklautstärke, Effektlautstärke und Tonmodus) und **Steuerung** (jede Taste frei belegbar).
 - Alle Einstellungen stehen in **einer lesbaren Textdatei**, `sm64config.txt`, die Sie auch von Hand bearbeiten können.
 - Der Spielstand wird wie bei jedem normalen PSP-Spiel auf dem Memory Stick gespeichert.
-- **Vier Versionen aus demselben Code**: US, JP, EU (Englisch, Französisch und Deutsch, mit an den 16:9-Bildschirm der PSP angepasstem PAL-Layout) und Shindou (experimentell). Siehe [Unterstützte Versionen](#unterstützte-versionen).
+- **Vier Versionen aus demselben Code**: US, JP, EU (Englisch, Französisch und Deutsch, mit an den 16:9-Bildschirm der PSP angepasstem PAL-Layout) und Shindou. Siehe [Unterstützte Versionen](#unterstützte-versionen).
 - **WLAN-Mehrspieler für 2 Spieler** (PSP-Ad-hoc, ohne Router und Internet) im Stil von sm64coopdx, mit Mario, Luigi, blauem Toad, gelbem Toad, Waluigi und Wario. Siehe [Mehrspieler (WLAN)](#mehrspieler-wlan).
 - **Allein als Luigi spielen**: Halten Sie **L + R** gedrückt, während Sie einen Spielstand wählen (wie in New Super Mario Bros. DS). Zurück im Titelbildschirm ist es wieder Mario.
 
@@ -50,7 +50,7 @@ und auf der PSP-Portierung von [z2442](https://github.com/z2442/sm64-port).
 
 Auf dem PC installieren Sie nur Docker Desktop. Alles andere (Compiler, Python, Bibliotheken) liegt in einem Docker-Container, den das Build-Skript für Sie erstellt.
 
-**PSP-1000 (24 MB RAM):** Das Spiel ist darauf ausgelegt, in den Speicher einer PSP-1000 zu passen; es startet und läuft in PPSSPP, das auf ein 24-MB-Modell eingestellt ist (auch eine Mehrspieler-Partie zu zweit mit zwei so eingestellten Konsolen). Es wurde **noch nicht auf einer echten PSP-1000 getestet** – betrachten Sie es dort als experimentell. Der TV-Ausgang ist auf der PSP-1000 nicht verfügbar.
+**PSP-1000 (24 MB RAM):** Das Spiel nutzt auf allen Modellen nur die normalen 24 MB Speicher, eine PSP-1000 führt es also mit demselben Speicher aus wie eine PSP-2000 / 3000. Es startet und läuft in PPSSPP, das als PSP-1000 eingestellt ist (auch eine Mehrspieler-Partie zu zweit), wurde aber **noch nicht auf einer echten PSP-1000 getestet**. Der TV-Ausgang ist auf der PSP-1000 nicht verfügbar.
 
 ### Unterstützte Versionen
 
@@ -59,7 +59,7 @@ Auf dem PC installieren Sie nur Docker Desktop. Alles andere (Compiler, Python, 
 | **US** (USA) | `baserom.us.z64` | `9bef1128717f958171a4afac3ed78ee2bb4e86ce` | Hauptversion, am besten getestet. |
 | **JP** (Japan) | `baserom.jp.z64` | `8a20a5c83d6ceb0f0506cfc9fa20d8f438cafe51` | Lässt sich bauen; weniger getestet. |
 | **EU** (Europa) | `baserom.eu.z64` | `4ac5721683d0e0b6bbb561b58a71740845dceea9` | Englisch, Französisch und Deutsch. Auf PSP und in PPSSPP getestet. |
-| **SH** (Shindou, Japan 1997) | `baserom.sh.z64` | `3f319ae697533a255a1003d09202379d78d5a2e0` | **Experimentell.** Alles stammt aus der SH-ROM, auch der Ton, abgespielt von der Shindou-Sound-Engine. |
+| **SH** (Shindou, Japan 1997) | `baserom.sh.z64` | `3f319ae697533a255a1003d09202379d78d5a2e0` | Alles stammt aus der SH-ROM, auch der Ton, abgespielt von der Shindou-Sound-Engine. |
 
 Jeder Build ist ein eigenes Spiel: Die Version, die Sie bauen, ist die Version, die Sie erhalten. Benennen Sie Ihre ROM genau wie angegeben (alles klein geschrieben).
 
@@ -203,7 +203,7 @@ Der Installer zeigt seine Meldungen in der Sprache Ihrer PSP an (Englisch, Franz
 
 ### Optional: TV-Ausgang (experimentell)
 
-Das Spiel kann sein Bild über das Videokabel der PSP an einen Fernseher senden. Das funktioniert nur auf der **PSP-2000 / 3000** (auf PSP-1000 und PSP Street (E1000), die keinen TV-Ausgang haben, ist er abgeschaltet, ebenso auf der **PSP Go**: Die Go hat zwar einen eigenen TV-Ausgang, er konnte dort aber nicht getestet werden, deshalb bleibt er vorerst aus) und nutzt ein kleines Hilfsmodul, das bereits **in `SM64.PRX` enthalten** ist (es muss nichts weiter kopiert werden). Öffnen Sie **Options → Graphics → TV Settings** (die Seite öffnet sich nur bei angeschlossenem Videokabel) und stellen Sie **TV Output** auf **240p**, **480i** oder **480p** (**480p** erfordert ein *Component*-Kabel; **240p** und **480i** funktionieren auch mit einem Composite/AV-Kabel). Die Funktion ist **experimentell**: Sie wurde auf einer echten PSP-3000 mit Komponentenkabel getestet; **480p wurde nicht getestet** (der verwendete Fernseher unterstützt es nicht), ebenso wenig die Composite/AV-Ausgabe. Bleibt der Bildschirm schwarz, starten Sie das Spiel einfach neu: Hielt TV keine 5 Sekunden, stellt es TV Output beim nächsten Start selbst auf *Off*. Alle Details (Bildausschnitt, Overscan, vertikale Verschiebung, Grenzen, Ton mit Kabel, HOME-Taste) stehen in der [englischen README](README.md#optional-tv-output-experimental).
+Das Spiel kann sein Bild über das Videokabel der PSP an einen Fernseher senden. Das funktioniert nur auf der **PSP-2000 / 3000** (auf PSP-1000 und PSP Street (E1000), die keinen TV-Ausgang haben, ist er abgeschaltet, ebenso auf der **PSP Go**: Die Go hat zwar einen eigenen TV-Ausgang, er konnte dort aber nicht getestet werden, deshalb bleibt er vorerst aus) und nutzt ein kleines Hilfsmodul, das bereits **in `SM64.PRX` enthalten** ist (es muss nichts weiter kopiert werden). Öffnen Sie **Options → Graphics → TV Settings** (die Seite öffnet sich nur bei angeschlossenem Videokabel) und stellen Sie **TV Output** auf **240p**, **480i** oder **480p** (**480p** erfordert ein *Component*-Kabel; **240p** und **480i** funktionieren auch mit einem Composite/AV-Kabel). Die Funktion ist **experimentell**: Sie wurde auf einer echten PSP-3000 mit Komponentenkabel und mit Composite/AV-Kabel getestet; **480p wurde nicht getestet** (der verwendete Fernseher unterstützt es nicht). Bleibt der Bildschirm schwarz, starten Sie das Spiel einfach neu: Hielt TV keine 5 Sekunden, stellt es TV Output beim nächsten Start selbst auf *Off*. Alle Details (Bildausschnitt, Overscan, vertikale Verschiebung, Grenzen, Ton mit Kabel, HOME-Taste) stehen in der [englischen README](README.md#optional-tv-output-experimental).
 
 ### In PPSSPP (PC / Android)
 
