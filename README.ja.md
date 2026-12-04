@@ -2,6 +2,10 @@
 
 🌐 [English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **日本語**
 
+> [!IMPORTANT]
+> **このプロジェクトは [z2442/sm64-port](https://github.com/z2442/sm64-port) に移転しました。**
+> 新しいリリース、アップデート、Issue は今後そちらで扱います。このフォークはアーカイブ済みで、今後更新されません。
+
 **スーパーマリオ64** を **Sony PSP** 向けにネイティブ移植したものです。**US版・日本版(JP)・ヨーロッパ版(EU)・Shindou版(SH)** に対応し、
 [sm64-port](https://github.com/sm64-port/sm64-port) / [n64decomp/sm64](https://github.com/n64decomp/sm64) の逆コンパイル、
 および [z2442](https://github.com/z2442/sm64-port) のPSP移植をベースにしています。

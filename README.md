@@ -2,6 +2,10 @@
 
 🌐 **English** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
 
+> [!IMPORTANT]
+> **This project has moved to [z2442/sm64-port](https://github.com/z2442/sm64-port).**
+> All new releases, updates and issues are there now. This fork is archived and won't get any more changes.
+
 A native port of **Super Mario 64** for the **Sony PSP**, available for the **US, Japanese (JP), European (EU) and Shindou (SH)** versions, based on the
 [sm64-port](https://github.com/sm64-port/sm64-port) / [n64decomp/sm64](https://github.com/n64decomp/sm64) decompilation
 and the PSP port by [z2442](https://github.com/z2442/sm64-port).
